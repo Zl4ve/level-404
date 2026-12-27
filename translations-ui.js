@@ -95,17 +95,9 @@ const UI_TRANSLATIONS={
     "Continue",
     "继续"
   ],
-  "Войти в модуль": [
-    "Enter module",
-    "进入模块"
-  ],
   "Командный терминал": [
     "Team terminal",
     "团队终端"
-  ],
-  "Соберите четыре кода у участников и запустите финальную миссию на одном устройстве.": [
-    "Collect all four codes from your teammates and start the final mission on one device.",
-    "收集团队成员的四个代码，并在一台设备上启动最终任务。"
   ],
   "Посмотреть протокол": [
     "View protocol",
@@ -243,10 +235,6 @@ const UI_TRANSLATIONS={
     "Your findings card",
     "你的结论卡片"
   ],
-  "Сходство: защита благополучия. Различие: мобильная связь на уроках и доступ к онлайн-играм регулируются в разных сферах.": [
-    "Similarity: protecting well-being. Difference: classroom mobile communication and access to online games are regulated in different areas.",
-    "相同点：保护身心健康。不同点：课堂移动通信与网络游戏服务属于不同的监管领域。"
-  ],
   "Отличная работа! Поделись выводами с другими операторами. Когда все четыре кода будут собраны, откройте командный терминал.": [
     "Great work! Share your findings with the other operators. Once you have all four codes, open the team terminal.",
     "做得好！与其他操作员分享你的结论。集齐四个代码后，打开团队终端。"
@@ -367,10 +355,6 @@ const UI_TRANSLATIONS={
     "One difference",
     "一个不同点"
   ],
-  "Сферы действия…": [
-    "Areas of application…",
-    "适用领域……"
-  ],
   "Один конкретный шаг для героев": [
     "One concrete step for the characters",
     "主人公的一项具体行动"
@@ -459,10 +443,6 @@ const UI_TRANSLATIONS={
     "Form teams of four. If there are extra participants, two students can share one route.",
     "组成四人团队。如果人数较多，可以两人共同完成一条路线。"
   ],
-  "Каждый участник на своём устройстве выбирает одну роль и проходит три станции. При ошибке можно пробовать снова.": [
-    "Each participant chooses one role on their device and completes three stations. If you make a mistake, try again.",
-    "每位参与者在自己的设备上选择一个角色并完成三个站点。如果答错，可以再次尝试。"
-  ],
   "После двух станций сделайте двухминутную паузу без экранов.": [
     "After two stations, take a two-minute screen-free break.",
     "完成两个站点后，进行两分钟的无屏幕休息。"
@@ -470,10 +450,6 @@ const UI_TRANSLATIONS={
   "Получите код и карточку выводов. Передайте ключ команде.": [
     "Collect your code and findings card. Share the key with your team.",
     "获得代码和结论卡片，将密钥交给团队。"
-  ],
-  "На одном устройстве введите все четыре кода в командном терминале, пройдите четыре общих эпизода и заполните протокол.": [
-    "On one device, enter all four codes in the team terminal, complete four shared episodes and fill out the protocol.",
-    "在同一台设备上的团队终端输入四个代码，完成四个共同情景，并填写方案。"
   ],
   "45 минут:": [
     "45 minutes:",
@@ -546,10 +522,6 @@ const UI_TRANSLATIONS={
   "Начать расследование": [
     "Start the investigation",
     "开始调查"
-  ],
-  "Выберите комнату и изучите свою роль. Пройдите три станции и передайте код команде.": [
-    "Choose a room and check your role. Complete three stations and share your code with the team.",
-    "选择一个房间，了解自己的角色。完成三个站点的任务，将代码交给团队。"
   ],
   "Все ключи приняты. Вернитесь в симулятор и восстановите следующий день.": [
     "All keys accepted. Return to the simulator to restore the next day.",
@@ -634,5 +606,41 @@ const UI_TRANSLATIONS={
   "Протокол можно заполнить на сайте или на бумаге.": [
     "Complete the protocol on this site or on paper.",
     "可以在线或在纸上填写方案。"
+  ],
+  "Сначала изучи карточки источников": [
+    "Read the source cards first",
+    "请先阅读资料卡片"
+  ],
+  "Сначала слово эксперту": [
+    "Let the expert speak first",
+    "先请专家分享"
+  ],
+  "Каждый выбирает одну роль и проходит три станции самостоятельно. Перед ответом изучи карточки источников. При ошибке можно попробовать снова.": [
+    "Each player picks one role and completes three stations independently. Read the source cards before answering. You can try again if you make a mistake.",
+    "每人选择一个角色，独立完成三个站点的任务。答题前先阅读资料卡片。答错可以重试。"
+  ],
+  "Введите четыре ключа на одном устройстве. Перед каждым эпизодом выслушайте эксперта и вместе примите решение. В конце заполните протокол.": [
+    "Enter all four keys on one device. For each episode, hear from the expert first and then decide together. Complete the protocol at the end.",
+    "在一台设备上输入四个密钥。每个情景开始时，先听相应专家分享，再一起做决定。最后填写方案。"
+  ],
+  "Оба правила защищают подростков. Одно касается телефона на уроке у Саши, другое — доступа Линь к онлайн-играм.": [
+    "Both rules protect teenagers. One is about Sasha’s phone use in class, the other about Lin’s access to online games.",
+    "两条规定都是为了保护青少年。一条涉及萨沙在课堂上使用手机，另一条涉及林何时可以玩网络游戏。"
+  ],
+  "Одно правило касается…, а другое…": [
+    "One rule covers… and the other…",
+    "一条规定涉及……，另一条涉及……"
+  ],
+  "Выбери свою роль": [
+    "Choose your role",
+    "选择你的角色"
+  ],
+  "Войти в комнату": [
+    "Enter the room",
+    "进入房间"
+  ],
+  "Выберите по одной роли и нажмите на свою карточку. Пройдите три станции самостоятельно. Затем вместе введите четыре ключа на одном устройстве.": [
+    "Assign one role to each player. Tap your role and complete three stations on your own. Then enter all four keys together on one device.",
+    "每人分配一个不同的角色。点击自己的角色，独立完成三个站点的任务。然后全队一起在一台设备上输入四个密钥。"
   ]
 };

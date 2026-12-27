@@ -67,6 +67,9 @@ main[data-view="briefing"]{display:flex;width:100%;padding:0}
   100%{opacity:1;filter:none;transform:none}
 }
 @keyframes link-arc{from{stroke-dasharray:0 100}to{stroke-dasharray:25 75}}
+/* Hidden during the delay, clickable as soon as the button starts to appear.
+   Keep the hit area still even if the pointer goes down during the fade. */
+@keyframes reveal-launch{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
 @media(prefers-reduced-motion:no-preference){
   .assembling .key-dial{animation:dial-appear .6s ease-out both}
   .assembling .key-seal{animation:align-seal .74s calc(.28s + var(--order)*.46s) ease-out both}
@@ -76,7 +79,7 @@ main[data-view="briefing"]{display:flex;width:100%;padding:0}
   .assembling .transmission{animation:line-appear .8s 3.85s both}
   .assembling h1{animation:line-appear .7s 5.85s both}
   .assembling li{animation:line-appear .5s calc(6.45s + var(--order)*.27s) both}
-  .assembling .launch{animation:line-appear .65s 7.95s both}
+  .assembling .launch{animation:reveal-launch .65s 7.95s both}
   .simulation.from-briefing{animation:line-appear .38s ease-out}
 }
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){
@@ -129,6 +132,12 @@ main[data-view="briefing"]{display:flex;width:100%;padding:0}
 .scene-heading{gap:17px}
 .scene-heading .eyebrow{letter-spacing:.1em;line-height:1.45;font-size:.73rem}
 .scene-heading h2{color:var(--cream);font:600 clamp(1.5rem,2.2vw,2rem)/1.15 var(--book);margin-top:4px;overflow-wrap:anywhere}
+.expert-turn{
+  display:flex;gap:12px;align-items:flex-start;margin:15px 0 0;padding:11px 14px;
+  line-height:1.45;color:#f2f6ff;border-left:3px solid var(--accent);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 10%,transparent),transparent);
+}
+.expert-turn .quest-icon{color:var(--accent);margin-top:.1em}
 .scene-intro{font-size:1rem;color:#d4deed;margin:16px 0;line-height:1.4}
 .scene-controls{display:block;min-inline-size:0;padding:0;border:0;margin:0}
 .scene-controls button:disabled{opacity:1;cursor:default}
@@ -278,7 +287,8 @@ main[data-view="briefing"]{display:flex;width:100%;padding:0}
  .scene-heading .operator{width:46px}
  .scene-heading .eyebrow{font-size:.68rem}
  .scene-heading h2{font-size:1.25rem}
- .scene-intro{font-size:.93rem}
+ .scene-intro,.expert-turn{font-size:.93rem}
+ .expert-turn{padding:9px 10px;gap:8px}
  .day-scene{padding:15px 13px}
  .night-plan{padding:12px 8px}
  .night-total{font-size:.87rem;gap:3px}

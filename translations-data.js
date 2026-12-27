@@ -79,10 +79,6 @@ const DATA_TRANSLATIONS={
     "Echo Room",
     "回声之室"
   ],
-  "Оператор ЭХО · психолог": [
-    "Echo Operator · Psychologist",
-    "回声操作员 · 心理专家"
-  ],
   "Отдели цифровые привычки от сигналов неблагополучия.": [
     "Separate ordinary digital habits from warning signs.",
     "区分普通数字习惯与风险信号。"
@@ -230,10 +226,6 @@ const DATA_TRANSLATIONS={
   "Комната без сна": [
     "Sleepless Room",
     "无眠之室"
-  ],
-  "Хранитель РИТМА · эксперт по здоровью": [
-    "Rhythm Keeper · Health Expert",
-    "节律守护者 · 健康专家"
   ],
   "Восстанови сон, перерывы и распорядок дня.": [
     "Restore sleep, breaks and a daily routine.",
@@ -398,10 +390,6 @@ const DATA_TRANSLATIONS={
   "Бесконечная лента": [
     "Endless Feed",
     "无限信息流"
-  ],
-  "Инженер ФОКУСА · цифровой аналитик": [
-    "Focus Engineer · Digital Analyst",
-    "专注工程师 · 数字分析员"
   ],
   "Найди цифровые отвлечения и верни управление вниманием.": [
     "Find digital distractions and regain control of attention.",
@@ -571,33 +559,13 @@ const DATA_TRANSLATIONS={
     "Parallel Realities",
     "平行现实"
   ],
-  "Архивариус ЗЕРКАЛА · международный исследователь": [
-    "Mirror Archivist · International Researcher",
-    "镜像档案员 · 国际研究员"
-  ],
-  "Сравни подходы России и Китая к цифровому благополучию.": [
-    "Compare Russian and Chinese approaches to digital well-being.",
-    "比较俄罗斯与中国促进数字健康的方式。"
-  ],
   "Два зеркальных архива. Документы России и Китая перепутаны.": [
     "Two mirrored archives. Russian and Chinese documents are mixed up.",
     "两个镜像档案馆。俄罗斯与中国的文件被混在了一起。"
   ],
-  "Учитывать правила своей страны и сохранять цифровой режим без ущерба учёбе и отдыху.": [
-    "Follow your country's rules and maintain a digital routine that does not harm study or rest.",
-    "遵守所在国家的规则，并保持不影响学习和休息的数字作息。"
-  ],
   "Архивы России и Китая": [
     "Russian and Chinese Archives",
     "中俄档案馆"
-  ],
-  "Определи, к какой стране относится каждый документ.": [
-    "Identify which country each document belongs to.",
-    "判断每份文件属于哪个国家。"
-  ],
-  "Российские материалы касаются режима гаджетов и мобильной связи на уроках, китайские — онлайн-игр и защиты в киберпространстве.": [
-    "Russian materials cover device use and mobile communication in class; Chinese ones cover online gaming and cyberspace protection.",
-    "俄罗斯的材料涉及电子设备使用制度及课堂移动通信；中国的材料涉及网络游戏与网络空间保护。"
   ],
   "Россия": [
     "Russia",
@@ -607,30 +575,6 @@ const DATA_TRANSLATIONS={
     "China",
     "中国"
   ],
-  "Рекомендации Роспотребнадзора по режиму гаджетов.": [
-    "Rospotrebnadzor recommendations on device use.",
-    "俄罗斯消费者权益保护和公益监督局关于电子设备使用的建议。"
-  ],
-  "Ограничение предоставления онлайн-игр несовершеннолетним (2021).": [
-    "Restrictions on online gaming services for minors (2021).",
-    "限制向未成年人提供网络游戏服务（2021年）。"
-  ],
-  "Ограничение мобильной связи во время школьных занятий (с экстренными исключениями).": [
-    "Restrictions on mobile communication during school lessons (with emergency exceptions).",
-    "限制学校课堂上的移动通信设备使用（紧急情况除外）。"
-  ],
-  "Положение о защите несовершеннолетних в киберпространстве (2024).": [
-    "Regulation on the Protection of Minors in Cyberspace (2024).",
-    "《未成年人网络保护条例》（2024年施行）。"
-  ],
-  "Какой из документов содержит рекомендации, а не правовые требования?": [
-    "Which document contains recommendations rather than legal requirements?",
-    "哪份文件包含的是建议而不是法律要求？"
-  ],
-  "Ограничение онлайн-игр": [
-    "Online gaming restrictions",
-    "网络游戏限制"
-  ],
   "Рекомендации Роспотребнадзора": [
     "Rospotrebnadzor recommendations",
     "俄罗斯消费者权益保护和公益监督局的建议"
@@ -638,10 +582,6 @@ const DATA_TRANSLATIONS={
   "Положение № 766": [
     "Regulation No. 766",
     "第766号令"
-  ],
-  "Архивы восстановлены. Рекомендации Роспотребнадзора отличаются от правовых требований.": [
-    "The archives are restored. Rospotrebnadzor's recommendations differ from legal requirements.",
-    "档案馆已恢复。俄罗斯消费者权益保护和公益监督局的建议与法律要求不同。"
   ],
   "Зеркальные эпизоды": [
     "Mirror Scenarios",
@@ -651,14 +591,6 @@ const DATA_TRANSLATIONS={
     "Sasha wants to use a phone during an ordinary school lesson in Russia, while Lin wants to enter an online game on an ordinary Tuesday in China (not a statutory holiday).",
     "萨沙想在俄罗斯的普通课堂上使用手机，而林想在中国的普通星期二（非法定节假日）登录网络游戏。"
   ],
-  "Выбирай документ по сфере действия: мобильная связь на уроках или предоставление онлайн-игр несовершеннолетним.": [
-    "Choose the document by its scope: mobile communication in class or online gaming services for minors.",
-    "根据适用范围选择文件：课堂移动通信，或向未成年人提供网络游戏服务。"
-  ],
-  "Саша: какой документ применяется?": [
-    "Sasha: which document applies?",
-    "萨沙：哪份文件适用？"
-  ],
   "Федеральный закон № 618-ФЗ": [
     "Federal Law No. 618-FZ",
     "第618-FZ号联邦法律"
@@ -667,37 +599,9 @@ const DATA_TRANSLATIONS={
     "China's 2021 notice",
     "中国2021年通知"
   ],
-  "Линь: какой документ применяется?": [
-    "Lin: which document applies?",
-    "林：哪份文件适用？"
-  ],
-  "Какие цели и сферы действия у мер?": [
-    "What are the aims and scope of the measures?",
-    "这些措施的目标和适用范围是什么？"
-  ],
-  "Одинаковые запреты на любые экраны.": [
-    "Identical bans on all screens.",
-    "对所有屏幕实施相同的禁令。"
-  ],
-  "Разные цели, но одинаковые меры.": [
-    "Different aims, but identical measures.",
-    "目标不同，但措施相同。"
-  ],
-  "Общая цель — благополучие; сферы действия различаются.": [
-    "The shared aim is well-being; the scope differs.",
-    "共同目标是促进健康；适用范围不同。"
-  ],
-  "Школьная мобильная связь и предоставление онлайн-игр — разные сферы. В обеих ситуациях обычное использование в описанных условиях ограничено.": [
-    "Mobile communication at school and online gaming services are different areas. Ordinary use is restricted in both described situations.",
-    "学校移动通信与网络游戏服务属于不同领域。在所描述的两种情况下，普通使用均受到限制。"
-  ],
   "Синхронизация миров": [
     "Synchronizing Worlds",
     "世界同步"
-  ],
-  "Собери выводы из архивов.": [
-    "Compile the conclusions from the archives.",
-    "整理档案中的结论。"
   ],
   "Не путай отдельные ограничения с полным запретом технологий.": [
     "Do not confuse specific restrictions with a ban on all technology.",
@@ -707,25 +611,9 @@ const DATA_TRANSLATIONS={
     "Similarity",
     "相同点"
   ],
-  "Обе страны стремятся защищать благополучие несовершеннолетних.": [
-    "Both countries aim to protect minors' well-being.",
-    "两国都致力于保护未成年人的身心健康。"
-  ],
-  "В обеих странах полностью запрещены цифровые устройства.": [
-    "Digital devices are completely banned in both countries.",
-    "两国都全面禁止数字设备。"
-  ],
   "Различие": [
     "Difference",
     "不同点"
-  ],
-  "Сферы применения мер идентичны.": [
-    "The scope of the measures is identical.",
-    "措施的适用范围完全相同。"
-  ],
-  "Российская мера касается мобильной связи на уроках, китайская — онлайн-игр.": [
-    "The Russian measure concerns mobile communication in class; the Chinese measure concerns online gaming.",
-    "俄罗斯的措施涉及课堂移动通信；中国的措施涉及网络游戏。"
   ],
   "Общее правило": [
     "Shared rule",
@@ -734,10 +622,6 @@ const DATA_TRANSLATIONS={
   "Удалить все приложения.": [
     "Delete all apps.",
     "删除所有应用。"
-  ],
-  "Соблюдать цифровой режим без ущерба учёбе и отдыху.": [
-    "Maintain a digital routine without harming study and rest.",
-    "保持不影响学习和休息的数字作息。"
   ],
   "«В обеих странах запрещены все экраны». Верно?": [
     "“All screens are banned in both countries.” True?",
@@ -750,10 +634,6 @@ const DATA_TRANSLATIONS={
   "Неверно": [
     "False",
     "错误"
-  ],
-  "Сходство и различие найдены. Ограничения отдельных сфер не означают запрет всех технологий.": [
-    "Similarity and difference identified. Restrictions in specific areas do not amount to a ban on all technology.",
-    "已找出相同点和不同点。特定领域的限制不等于全面禁止技术。"
   ],
   "Утро · РИТМ": [
     "Morning · RHYTHM",
@@ -863,14 +743,6 @@ const DATA_TRANSLATIONS={
     "Similarity… Difference…",
     "相同点……不同点……"
   ],
-  "Общая цель — благополучие несовершеннолетних; российская мера о школьной мобильной связи отличается от китайской меры об онлайн-играх.": [
-    "The shared goal is minors' well-being; the Russian measure on classroom mobile communication differs from the Chinese measure on online gaming.",
-    "共同目标是保护未成年人身心健康；俄罗斯课堂移动通信的措施与中国网络游戏方面的措施不同。"
-  ],
-  "Сравнивайте конкретные сферы действия, а не страны целиком.": [
-    "Compare specific areas of application, not entire countries.",
-    "比较具体的适用领域，而不是整个国家。"
-  ],
   "Архивы согласованы. Общий цифровой режим готов.": [
     "The archives are synchronized. The shared digital routine is ready.",
     "档案已同步。共同数字作息已制定。"
@@ -975,14 +847,6 @@ const DATA_TRANSLATIONS={
     "This will not tell Sasha whether he was distracted less often. What could he compare at the end of the day?",
     "这无法让萨沙知道自己分心的次数是否减少。一天结束后可以比较什么？"
   ],
-  "Один из документов попал в чужой архив. Сверь название ведомства и предмет документа с карточками.": [
-    "A document is in the wrong archive. Check the issuing body and subject against the cards.",
-    "有文件放错了档案库。请根据资料卡核对发布机构和主题。"
-  ],
-  "В архиве перепутаны совет и обязательное требование. Где описана рекомендация по режиму гаджетов?": [
-    "The archive confuses advice with a requirement. Which item offers guidance on device use?",
-    "档案混淆了建议和强制要求。哪份文件提供了设备使用建议？"
-  ],
   "В деле Саши речь идёт об обычном уроке в России. Найди документ о мобильной связи на занятиях.": [
     "Sasha’s case concerns an ordinary lesson in Russia. Find the document on mobile phone use in class.",
     "萨沙的情境是俄罗斯的普通课堂。请找到关于课堂使用手机的文件。"
@@ -990,10 +854,6 @@ const DATA_TRANSLATIONS={
   "Линь пытается войти в онлайн-игру в обычный вторник. Какой документ касается доступа к играм?": [
     "Lin is trying to play an online game on an ordinary Tuesday. Which document covers access to games?",
     "林想在普通的星期二进入网络游戏。哪份文件涉及游戏服务时间？"
-  ],
-  "Общие цели и конкретные меры смешались. Сначала сравни, что защищают документы, затем — где они действуют.": [
-    "The goal and the measures got mixed up. Compare what the documents protect and where each applies.",
-    "共同目标与具体措施被混淆了。先比较保护对象，再比较适用范围。"
   ],
   "Из двух отдельных мер получился запрет всех устройств. Найди общую цель в карточках.": [
     "Two specific measures have become a ban on all devices. Find the common goal in the cards.",
@@ -1347,10 +1207,6 @@ const DATA_TRANSLATIONS={
     "Choose two changes.",
     "选择两项调整。"
   ],
-  "Саша хочет пользоваться телефоном на обычном уроке в России. Линь хочет зайти в онлайн-игру в Китае в обычный вторник без праздников.": [
-    "Sasha wants to use a phone in a regular class in Russia. Lin wants to play online in China on a Tuesday that is not a public holiday.",
-    "萨沙想在俄罗斯的普通课堂上使用手机。林想在中国的一个非节假日星期二玩网络游戏。"
-  ],
   "Проверить распорядок": [
     "Check schedule",
     "检查作息"
@@ -1402,5 +1258,241 @@ const DATA_TRANSLATIONS={
   "Времени на сон достаточно. На перемене Саша успел размяться и отдохнуть от экрана.": [
     "There’s enough time for sleep. Sasha stretched and took a break from the screen between classes.",
     "睡眠时间充足。课间萨沙活动了身体，也让自己远离屏幕休息了一会儿。"
+  ],
+  "По каким признакам можно заметить, что человеку трудно остановиться?": [
+    "What signs suggest someone is finding it hard to stop?",
+    "哪些迹象表明一个人很难停下来？"
+  ],
+  "Почему одного рассказа Саши мало, чтобы поставить диагноз?": [
+    "Why is Sasha’s story alone not enough to make a diagnosis?",
+    "为什么仅凭萨沙的一段描述无法作出诊断？"
+  ],
+  "Когда человеку может понадобиться поддержка?": [
+    "When might someone need support?",
+    "什么时候一个人可能需要帮助？"
+  ],
+  "Что может уставать, если долго сидеть перед экраном?": [
+    "What parts of your body can get tired after a long time in front of a screen?",
+    "长时间坐在屏幕前，身体哪些部位容易疲劳？"
+  ],
+  "Найди в карточке CDC, сколько сна нужно подросткам.": [
+    "Find the recommended sleep duration for teenagers on the CDC card.",
+    "在美国疾控中心的资料卡中找出青少年建议的睡眠时长。"
+  ],
+  "Что стоит учесть, когда планируешь сон и перерывы?": [
+    "What should you consider when planning sleep and breaks?",
+    "安排睡眠和休息时要考虑什么？"
+  ],
+  "Чем время за экраном для учёбы отличается от времени для отдыха?": [
+    "How is screen time for school different from screen time for fun?",
+    "学习和娱乐时使用屏幕有什么区别？"
+  ],
+  "Какие настройки помогают меньше отвлекаться?": [
+    "Which settings help reduce distractions?",
+    "哪些设置有助于减少干扰？"
+  ],
+  "Какое правило поможет Саше успевать и учиться, и отдыхать?": [
+    "What rule could help Sasha make time for both study and rest?",
+    "什么规则可以帮助萨沙兼顾学习和休息？"
+  ],
+  "Узнай, кто подготовил каждый документ и какие правила в нём описаны.": [
+    "Look for who wrote each document and which rules it describes.",
+    "找出每份文件的发布者和主要内容。"
+  ],
+  "Найди в карточках, когда действуют правила и какие есть исключения.": [
+    "Find out when each rule applies and what exceptions it allows.",
+    "找出每条规定适用的情形和例外情况。"
+  ],
+  "Что общего у правил двух стран и чем они отличаются?": [
+    "What do the two countries’ rules have in common and how do they differ?",
+    "两国的规定有哪些共同点和不同点？"
+  ],
+  "Хранитель РИТМА, расскажи команде, сколько сна нужно подросткам и как отдохнуть от экрана.": [
+    "Rhythm Keeper, tell the team how much sleep teenagers need and how to take a screen break.",
+    "节律守护者，请告诉大家青少年需要睡多久，以及如何离开屏幕休息。"
+  ],
+  "Инженер ФОКУСА, объясни команде, что отвлекало Сашу от учёбы и какие настройки могут помочь.": [
+    "Focus Engineer, tell the team what distracted Sasha from studying and which settings could help.",
+    "专注工程师，请向大家解释什么让萨沙在学习时分心，哪些设置可以帮到他。"
+  ],
+  "Архивариус ЗЕРКАЛА, объясни команде, что общего у правил для Саши и Линь и чем они отличаются.": [
+    "Mirror Archivist, explain to the team what the rules for Sasha and Lin have in common and how they differ.",
+    "镜像档案员，请向大家说明萨沙和林各自要遵守的规则有哪些相同点和不同点。"
+  ],
+  "Сравни правила для Саши в России и Линь в Китае.": [
+    "Compare the rules for Sasha in Russia and Lin in China.",
+    "比较萨沙在俄罗斯和林在中国要遵守的规则。"
+  ],
+  "Учитывать правила своей страны и планировать время за экраном так, чтобы успевать учиться и отдыхать.": [
+    "Follow local rules and plan screen time so there is time for school and rest.",
+    "遵守本国的规定，合理安排屏幕时间，为学习和休息留出时间。"
+  ],
+  "Из какой страны каждый документ?": [
+    "Which country issued each document?",
+    "这些文件分别由哪个国家发布？"
+  ],
+  "Сверь названия, даты и темы документов с карточками источников.": [
+    "Compare the titles, dates and topics with the source cards.",
+    "对照资料卡片，核对文件名称、日期和主题。"
+  ],
+  "Советы Роспотребнадзора о времени за экраном.": [
+    "Rospotrebnadzor’s advice on screen time.",
+    "俄罗斯消费者权益保护与公益监督局关于屏幕时间的建议。"
+  ],
+  "Один документ попал в чужой архив. Проверь в карточках, кто его выпустил и о чём он.": [
+    "One document is in the wrong archive. Check the cards to see who issued it and what it covers.",
+    "有一份文件归错了档。请查看资料卡，核对发布者和文件内容。"
+  ],
+  "Уведомление об онлайн-играх": [
+    "Notice on online games",
+    "关于网络游戏的通知"
+  ],
+  "Обязательное правило нужно соблюдать. В какой карточке просто советуют, как пользоваться гаджетами?": [
+    "A binding rule must be followed. Which card offers advice on using devices?",
+    "强制性规定必须遵守。哪张卡片只是建议如何使用电子设备？"
+  ],
+  "Роспотребнадзор даёт советы. Остальные три документа устанавливают обязательные правила.": [
+    "Rospotrebnadzor gives advice. The other three documents set binding rules.",
+    "俄罗斯消费者权益保护与公益监督局提供建议。其他三份文件规定了必须遵守的规则。"
+  ],
+  "Найди в карточках два правила. Одно касается телефона на уроке, другое — доступа к онлайн-играм.": [
+    "Find two rules in the cards. One covers phones in class and the other covers access to online games.",
+    "在资料卡中找出两条规定，一条涉及课堂使用手机，另一条涉及网络游戏的开放时间。"
+  ],
+  "Зачем нужны эти правила и когда они действуют?": [
+    "Why do these rules exist and when do they apply?",
+    "这些规定有什么目的，分别适用于什么情况？"
+  ],
+  "Кого защищают оба правила? Вспомни, что хотел сделать каждый герой.": [
+    "Who do both rules protect? Think about what each character wanted to do.",
+    "两条规定都在保护谁？想一想两位主角分别想做什么。"
+  ],
+  "Саше нельзя пользоваться телефоном на обычном уроке. В такой вторник Линь не сможет зайти в онлайн-игру. Правила разные, но оба защищают подростков.": [
+    "Sasha can’t use his phone during an ordinary lesson. Lin can’t access the online game on that Tuesday. The rules differ, but both protect teenagers.",
+    "萨沙不能在普通课堂上使用手机。林在这个周二无法登录网络游戏。规定不同，但目的都是保护青少年。"
+  ],
+  "Что общего у двух правил?": [
+    "What do the two rules have in common?",
+    "两条规定有什么共同点？"
+  ],
+  "Чем эти правила отличаются?": [
+    "How do the rules differ?",
+    "这两条规定有何不同？"
+  ],
+  "Какой совет подойдёт обоим героям?": [
+    "Which advice works for both characters?",
+    "哪条建议对两位主角都适用？"
+  ],
+  "Ты нашёл сходство и различие. Эти правила касаются конкретных ситуаций. Общего запрета на все экраны в них нет.": [
+    "You found a similarity and a difference. The rules apply to specific situations. Neither bans all screens.",
+    "你找到了共同点和不同点。这两条规定针对具体情形，都没有全面禁止使用屏幕。"
+  ],
+  "Вспомните, что Саша хотел сделать на уроке, а Линь — во вторник.": [
+    "Think about what Sasha wanted to do in class and what Lin wanted to do on Tuesday.",
+    "回想一下萨沙上课时想做什么，林在周二想做什么。"
+  ],
+  "Оба правила защищают подростков. В примере из России речь о телефоне на уроке, а в примере из Китая — о доступе к онлайн-играм.": [
+    "Both rules protect teenagers. The Russian example covers phones in class, and the Chinese example covers access to online games.",
+    "两条规定都为了保护青少年。俄罗斯的例子涉及课堂使用手机，中国的例子涉及网络游戏的开放时间。"
+  ],
+  "В каком документе собраны только советы?": [
+    "Which document gives advice instead of binding rules?",
+    "哪份文件提供建议，而非强制性规定？"
+  ],
+  "Когда детям до 18 лет доступны онлайн-игры (2021).": [
+    "Rules about when people under 18 can access online games (2021).",
+    "未满18岁的人可以在什么时间玩网络游戏的规定（2021年）。"
+  ],
+  "Телефон на уроке — только в экстренных случаях.": [
+    "A rule on phone use in class with an exception for emergencies.",
+    "课堂使用手机的规定，紧急情况除外。"
+  ],
+  "Защита детей в сети. Обязанности семьи, школы и сервисов (2024).": [
+    "How families, schools and online services must protect children online (2024).",
+    "家庭、学校和网络服务平台应如何保护未成年人上网安全（2024年）。"
+  ],
+  "Сегодня обычный вторник, без праздников. Саша хочет проверить телефон на уроке в России. Линь хочет зайти в онлайн-игру в Китае.": [
+    "Sasha wants to check his phone during a regular lesson in Russia. Lin wants to play an online game in China on a Tuesday that is not a public holiday.",
+    "萨沙在俄罗斯上普通课时想看手机。林在中国想在周二玩网络游戏，这一天不是法定节假日。"
+  ],
+  "Где Саша найдёт правило о телефоне на уроке?": [
+    "Where can Sasha find the rule about phones in class?",
+    "萨沙可以在哪份文件里查到课堂使用手机的规定？"
+  ],
+  "В каком документе Линь найдёт правила доступа к онлайн-играм?": [
+    "Which document tells Lin when he can play online?",
+    "林可以从哪份文件里了解什么时候能玩网络游戏？"
+  ],
+  "Оба запрещают любые экраны.": [
+    "Both ban all screens.",
+    "两条规定都禁止使用任何屏幕。"
+  ],
+  "Оба касаются только игр, но цели разные.": [
+    "Both rules cover only games, but their aims differ.",
+    "两条规定都只涉及游戏，但目的不同。"
+  ],
+  "Оба защищают подростков в разных ситуациях.": [
+    "Both rules protect teenagers, but they apply in different situations.",
+    "两条规定都为了保护青少年，但适用的情形不同。"
+  ],
+  "Сравни ситуации Саши и Линь.": [
+    "Compare Sasha’s and Lin’s situations.",
+    "比较萨沙和林的情况。"
+  ],
+  "Оба защищают благополучие подростков.": [
+    "Both aim to protect teenagers’ well-being.",
+    "两条规定都旨在保障青少年的身心健康。"
+  ],
+  "Оба запрещают любые гаджеты.": [
+    "Both ban all devices.",
+    "两条规定都禁止使用任何电子设备。"
+  ],
+  "Оба касаются телефонов на уроках.": [
+    "Both are about phones in class.",
+    "两条规定都涉及在课堂上使用手机。"
+  ],
+  "У Саши речь о телефоне на уроке, у Линь — об онлайн-играх.": [
+    "Sasha’s case concerns phone use in class. Lin’s concerns access to online games.",
+    "萨沙的情况涉及课堂使用手机，林的情况涉及网络游戏的开放时间。"
+  ],
+  "Планировать время за экраном так, чтобы успевать учиться и отдыхать.": [
+    "Plan screen time so there is time for school and rest.",
+    "合理安排屏幕时间，为学习和休息留出时间。"
+  ],
+  "Оператор ЭХО, подскажи команде, как понять, что Саше нужна поддержка. Как поговорить с ним без осуждения?": [
+    "Echo Operator, how can the team tell when Sasha needs support? How can you talk to him without judging?",
+    "回声操作员，请告诉大家怎么看出萨沙需要支持。怎样与他交流才能避免指责他？"
+  ],
+  "Оператор ЭХО": [
+    "Echo Operator",
+    "回声操作员"
+  ],
+  "Психолог": [
+    "Psychologist",
+    "心理专家"
+  ],
+  "Хранитель РИТМА": [
+    "Rhythm Keeper",
+    "节律守护者"
+  ],
+  "Эксперт по здоровью": [
+    "Health Expert",
+    "健康专家"
+  ],
+  "Инженер ФОКУСА": [
+    "Focus Engineer",
+    "专注工程师"
+  ],
+  "Цифровой аналитик": [
+    "Digital Analyst",
+    "数字分析员"
+  ],
+  "Архивариус ЗЕРКАЛА": [
+    "Mirror Archivist",
+    "镜像档案员"
+  ],
+  "Международный исследователь": [
+    "International Researcher",
+    "国际研究员"
   ]
 };

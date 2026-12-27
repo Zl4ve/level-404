@@ -22,7 +22,17 @@ function go(name,extra={}){
 function updateTop(){const restored=view.name==="final" ? view.step===FINAL.length-1 && !!sceneData().solved : state.done&&view.name!=="intro"&&view.name!=="briefing";document.getElementById("clock").textContent=restored?"00:00":"23:59";document.getElementById("system-status").textContent=tr(restored?"ЦИКЛ ВОССТАНОВЛЕН":"ЦИКЛ АКТИВЕН")}
 function backline(label,where="home"){return `<div class="backline">${ghost(where,label)}<span class="mini muted">Данные прохождения сохраняются на этом устройстве</span></div>`}
 function render(){app.dataset.view=view.name;updateTop();if(view.name==="intro")intro();if(view.name==="home")home();if(view.name==="task")task();if(view.name==="key")keyScreen();if(view.name==="unlock")unlock();if(view.name==="briefing")briefing();if(view.name==="final")finalTask();if(view.name==="pause")pause();if(view.name==="protocol")protocol();if(view.name==="end")endScreen()}
-function sourceCards(r){return r.sources.map(id=>{const s=SOURCES[id];return `<details class="source-card"><summary>${esc(s.title)}</summary><p>${esc(s.text)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Открыть источник</a></details>`}).join("")}
+function sourceCards(r,lead){
+  // The station opens its most relevant source first. All other cards stay available.
+  const ids=lead?[lead,...r.sources.filter(id=>id!==lead)]:r.sources;
+  return ids.map(id=>{
+    const s=SOURCES[id];
+    return `<details class="source-card" ${id===lead?"open":""}>
+      <summary>${esc(s.title)}</summary><p>${esc(s.text)}</p>
+      <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Открыть источник</a>
+    </details>`;
+  }).join("");
+}
 function route(id){if(!state.started)state.started=Date.now();store();if(progress(id)===3)go("key",{id});else if(progress(id)===2&&!state.paused[id])go("pause",{id});else go("task",{id,step:progress(id)})}
 function currentTask(){return role(view.id).tasks[view.step]}
 function setAnswer(k,val){answers[k]=val;feedback=null;result=false;openConfirmed=false;updateFeedback()}
@@ -31,7 +41,7 @@ function checked(b,k){if(b.kind==="open")return String(answers[k]||"").trim().le
 function complete(b,k){if(b.kind==="open"||b.kind==="number")return answers[k]!==undefined&&String(answers[k]).trim()!=="";if(b.kind==="multi")return (answers[k]||[]).length>0;if(b.kind==="single")return answers[k]!==undefined;return b.items.every((_,i)=>answers[k+"-"+i]!==undefined)}
 function record(t){return t.record?`<div class="record">${t.record.map(([l,v])=>`<div><span class="mini muted">${esc(l)}</span><strong>${esc(v)}</strong></div>`).join("")}</div>`:""}
 function block(b,k){const title=b.label?`<h3>${esc(b.label)}</h3>`:"";let body="";
- if(b.kind==="single"||b.kind==="multi"){body=`<div class="choices" role="group" aria-label="${esc(b.label||"Варианты ответа")}">${b.options.map((o,i)=>`<button type="button" class="choice ${selected(k,i,b.kind)?"selected":""}" data-action="choice" data-kind="${b.kind}" data-k="${k}" data-i="${i}" aria-pressed="${selected(k,i,b.kind)}"><span class="choice-marker" aria-hidden="true">${selected(k,i,b.kind)?"✓":String.fromCharCode(65+i)}</span>${esc(o)}</button>`).join("")}</div>`}
+ if(b.kind==="single"||b.kind==="multi"){body=`<div class="choices" role="group" aria-label="${esc(b.label||"Варианты ответа")}">${b.options.map((o,i)=>`<button type="button" class="choice ${selected(k,i,b.kind)?"selected":""}" data-action="choice" data-kind="${b.kind}" data-k="${k}" data-i="${i}" aria-pressed="${selected(k,i,b.kind)}"><span class="choice-marker" aria-hidden="true">${String.fromCharCode(65+i)}</span>${esc(o)}</button>`).join("")}</div>`}
  if(b.kind==="sort")body=classification(b,k);
  if(b.kind==="match"){body=b.items.map((it,j)=>`<div class="sort-row"><span id="label-${k}-${j}">${esc(it)}</span><select data-k="${k}-${j}" data-input="match" aria-labelledby="label-${k}-${j}"><option value="">Выбери последствие</option>${b.options.map((o,i)=>`<option value="${i}" ${answers[k+"-"+j]===i?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`).join("")}
  if(b.kind==="number"){body=`<div class="field"><input type="number" min="0" step="1" inputmode="numeric" data-k="${k}" data-input="number" value="${esc(answers[k]??"")}" aria-label="${esc(b.label)}" placeholder="Введи число"></div>`}
@@ -82,24 +92,32 @@ function task(){
     <div class="station-tools">
       ${ghost("home","На карту")}
       <div class="station-room">${icon(r.id)}<span>${esc(r.room)}</span></div>
-      <button class="ghost sources-btn" data-action="sources" aria-haspopup="dialog">
-        ${icon("book")}<span>Карточки источников</span><b>${r.sources.length}</b>
-      </button>
     </div>
-    <section class="panel dossier-panel">${dossierHeading(r,t)}${taskContent(t)}</section>
+    <section class="panel dossier-panel">
+      ${dossierHeading(r,t)}
+      <button type="button" class="sources-btn" data-action="sources" aria-haspopup="dialog">
+        ${icon("book")}<span>${view.sourcesOpened?"Карточки источников":"Сначала изучи карточки источников"}</span><b>${r.sources.length}</b>${icon("arrow")}
+      </button>
+      ${taskContent(t)}
+    </section>
   </div>`;
   updateFeedback();
 }
 
 function showSources(){
-  const r=role(view.id);
+  const r=role(view.id),t=currentTask();
+  view.sourcesOpened=true;
+  app.querySelector(".sources-btn span").textContent=tr("Карточки источников");
   dialogBody.innerHTML=`<section class="station-sources" ${accent(r)}>
-    <div class="eyebrow">${esc(r.role)}</div>
-    <h2 id="sources-title">Карточки источников</h2>${sourceCards(r)}
+    <div class="eyebrow">${esc(r.role)} · ${esc(r.alias)}</div>
+    <h2 id="sources-title">Карточки источников</h2>
+    <p class="reading-focus">${esc(t.reading)}</p>
+    ${sourceCards(r,t.source)}
   </section>`;
   dlg.setAttribute("aria-labelledby","sources-title");
   dlg.addEventListener("close",()=>dlg.removeAttribute("aria-labelledby"),{once:true});
   dlg.showModal();
+  dialogBody.scrollTop=0;
 }
 
 function refreshBlocks(){const node=document.getElementById("blocks");if(node)node.innerHTML=currentTask().blocks.map((b,k)=>block(b,k)).join("");updateFeedback()}
@@ -179,7 +197,7 @@ function check(){
 function next(){if(view.name!=="task"||!result)return;const t=currentTask();if(t.blocks.some(b=>b.kind==="open")&&!openConfirmed)return;const id=view.id;state.progress[id]=Math.max(progress(id),view.step+1);store();if(view.step===2)go("key",{id});else if(view.step===1&&!state.paused[id])go("pause",{id});else go("task",{id,step:view.step+1})}
 function pause(){const r=role(view.id);pauseStart=Date.now();app.innerHTML=`${backline("На карту")}<div class="center" ${accent(r)}><section class="panel"><div class="eyebrow">Системное охлаждение</div><h2>Время на перезагрузку</h2><p class="muted">Отведите взгляд от экрана. Встаньте, немного подвигайтесь и посмотрите вдаль. Через две минуты вы сможете продолжить.</p><div id="pause-clock" class="pause-clock">02:00</div>${primary("resume","Продолжить",'id="resume" disabled')}<div style="margin-top:14px">${ghost("resume","Пропустить по указанию учителя")}</div></section></div>`;timer=setInterval(()=>{const s=Math.max(0,120-Math.floor((Date.now()-pauseStart)/1000)),el=document.getElementById("pause-clock");if(el)el.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");if(s===0){const btn=document.getElementById("resume");if(btn)btn.disabled=false;clearInterval(timer);timer=null}},250)}
 function relic(r){return `<div class="relic-art relic-${r.id}" style="background-image:url('${ART.keys[r.id]}')" aria-hidden="true"></div>`}
-function keyScreen(){const r=role(view.id);app.innerHTML=`${backline("На карту")}<div class="center" ${accent(r)}><section class="panel key-dossier"><div class="eyebrow">Модуль восстановлен · 3/3</div><h2>Ключ ${r.name} получен</h2><div class="key-display">${relic(r)}<div class="key-details"><div class="key-code">${r.code}</div><p>Передай команде код и выводы.</p><div class="actions" style="justify-content:center">${primary("copy-key","Скопировать код")}</div><div id="copy-status" aria-live="polite" class="mini muted" style="margin:10px"></div></div></div><h3>Твоя карточка выводов</h3><ul class="rules-list">${r.rules.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${r.id==="mirror"?'<div class="notice">Сходство: защита благополучия. Различие: мобильная связь на уроках и доступ к онлайн-играм регулируются в разных сферах.</div>':""}${primary("unlock","В командный терминал")}</section></div>`}
+function keyScreen(){const r=role(view.id);app.innerHTML=`${backline("На карту")}<div class="center" ${accent(r)}><section class="panel key-dossier"><div class="eyebrow">Модуль восстановлен · 3/3</div><h2>Ключ ${r.name} получен</h2><div class="key-display">${relic(r)}<div class="key-details"><div class="key-code">${r.code}</div><p>Передай команде код и выводы.</p><div class="actions" style="justify-content:center">${primary("copy-key","Скопировать код")}</div><div id="copy-status" aria-live="polite" class="mini muted" style="margin:10px"></div></div></div><h3>Твоя карточка выводов</h3><ul class="rules-list">${r.rules.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${r.id==="mirror"?'<div class="notice">Оба правила защищают подростков. Одно касается телефона на уроке у Саши, другое — доступа Линь к онлайн-играм.</div>':""}${primary("unlock","В командный терминал")}</section></div>`}
 function unlock(){if(state.done){go("protocol");return}if(state.unlocked){go(state.final||state.scene?"final":"briefing",{step:Math.min(state.final,FINAL.length-1)});return}app.innerHTML=`${backline("На карту")}<div class="center"><section class="panel relic-terminal"><div class="eyebrow">Командный терминал</div><h2>Объедините ключи доступа</h2><p class="muted">Введите четыре кода, полученные операторами. Они могут проходить маршруты на разных устройствах.</p><form id="key-form"><div class="key-grid">${ROLES.map(r=>`<div class="key-field relic-field" ${accent(r)}>${relic(r)}<div class="field"><label for="key-${r.id}">${r.name}</label><input id="key-${r.id}" name="${r.id}" autocomplete="off" placeholder="X0-00" maxlength="12" value="${progress(r.id)===3?r.code:""}" required></div><p>${r.room}</p></div>`).join("")}</div><p id="key-feedback" aria-live="polite" class="mini"></p><button class="primary" type="submit">Объединить ключи</button></form></section></div>`}
 function endScreen(){app.innerHTML=`<div class="center"><section class="panel"><div class="eyebrow success-line">Симуляция восстановлена</div><div class="clock-done">00:00</div><h2>День перезапущен</h2><p class="muted">Вы вернули Саше и Линь управление временем.</p>${zero("Цикл завершён. Теперь сохраните результаты расследования: составьте протокол цифровой перезагрузки.","ending")}<div class="actions" style="justify-content:center">${primary("protocol","Составить протокол")}${ghost("home","На карту")}</div></section></div>`}
 // Older saves put the assembled agreement in mirror0. Recognise only exact
@@ -250,7 +268,7 @@ function protocol(){
       </h2>
       <p class="muted">Обсудите выводы каждого участника и запишите правила своими словами.</p>
       ${ROLES.map(r=>group(r.name,r.rules.map((_,i)=>[r.id+i,"Правило "+(ruleKeys.indexOf(r.id+i)+1)]),r)).join("")}
-      ${group("Сравнение России и Китая",[["similar","Одно сходство","Общая цель…"],["difference","Одно различие","Сферы действия…"]])}
+      ${group("Сравнение России и Китая",[["similar","Одно сходство","Общая цель…"],["difference","Одно различие","Одно правило касается…, а другое…"]])}
       <div class="actions">
         ${ghost("protocol-example","Пример одного правила")}
         ${ghost("print","Распечатать")}
@@ -323,7 +341,7 @@ function saveProtocol(){
   status.textContent=tr("Протокол подготовлен к скачиванию.");
 }
 
-function guide(){dialogBody.innerHTML=`<div class="guide-heading">${zeroPortrait("profile")}<h2>Как играть</h2></div><ol><li>Объединитесь в команды из четырёх человек. Если участников больше, один маршрут может проходить пара.</li><li>Каждый участник на своём устройстве выбирает одну роль и проходит три станции. При ошибке можно пробовать снова.</li><li>После двух станций сделайте двухминутную паузу без экранов.</li><li>Получите код и карточку выводов. Передайте ключ команде.</li><li>На одном устройстве введите все четыре кода в командном терминале, пройдите четыре общих эпизода и заполните протокол.</li></ol><p><strong>45 минут:</strong> вход и роли — 5 мин; станции — 18 мин; пауза — 2 мин; общая миссия — 10 мин; протокол и обсуждение — 10 мин.</p><p>Протокол можно заполнить на сайте или на бумаге.</p><p class="muted">Это учебная симуляция, не медицинская диагностика. Игра не запрашивает личных данных. Прогресс сохраняется в браузере.</p><details class="source-card"><summary>Для преподавателя</summary><p>Маршруты параллельны, поэтому распределите четыре роли. При нехватке устройств один маршрут можно проходить вдвоём или последовательно. Открытые ответы сверяются с образцом; итоговый результат оценивается по критериям после финальной миссии.</p><h3>Критерии оценивания · 10 баллов</h3><ul class="rules-list"><li>4 балла — завершены четыре маршрута (по 1 за каждый).</li><li>2 балла — семь конкретных и выполнимых правил без самодиагностики.</li><li>2 балла — корректные сходство и различие подходов России и Китая.</li><li>1 балл — решения опираются на карточки источников.</li><li>1 балл — вклад всех участников отражён в протоколе.</li></ul></details>`;dlg.showModal()}
+function guide(){dialogBody.innerHTML=`<div class="guide-heading">${zeroPortrait("profile")}<h2>Как играть</h2></div><ol><li>Объединитесь в команды из четырёх человек. Если участников больше, один маршрут может проходить пара.</li><li>Каждый выбирает одну роль и проходит три станции самостоятельно. Перед ответом изучи карточки источников. При ошибке можно попробовать снова.</li><li>После двух станций сделайте двухминутную паузу без экранов.</li><li>Получите код и карточку выводов. Передайте ключ команде.</li><li>Введите четыре ключа на одном устройстве. Перед каждым эпизодом выслушайте эксперта и вместе примите решение. В конце заполните протокол.</li></ol><p><strong>45 минут:</strong> вход и роли — 5 мин; станции — 18 мин; пауза — 2 мин; общая миссия — 10 мин; протокол и обсуждение — 10 мин.</p><p>Протокол можно заполнить на сайте или на бумаге.</p><p class="muted">Это учебная симуляция, не медицинская диагностика. Игра не запрашивает личных данных. Прогресс сохраняется в браузере.</p><details class="source-card"><summary>Для преподавателя</summary><p>Маршруты параллельны, поэтому распределите четыре роли. При нехватке устройств один маршрут можно проходить вдвоём или последовательно. Открытые ответы сверяются с образцом; итоговый результат оценивается по критериям после финальной миссии.</p><h3>Критерии оценивания · 10 баллов</h3><ul class="rules-list"><li>4 балла — завершены четыре маршрута (по 1 за каждый).</li><li>2 балла — семь конкретных и выполнимых правил без самодиагностики.</li><li>2 балла — корректные сходство и различие подходов России и Китая.</li><li>1 балл — решения опираются на карточки источников.</li><li>1 балл — вклад всех участников отражён в протоколе.</li></ul></details>`;dlg.showModal()}
 document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-action]");if(!b||b.disabled)return;const a=b.dataset.action;if(a==="home")go("home");else if(a==="guide")guide();else if(a==="close-dialog")dlg.close();else if(a==="intro")go("intro");
  else if(a==="preview")previewRoute(b.dataset.role);
  else if(a==="sources"&&view.name==="task")showSources();
@@ -335,7 +353,11 @@ document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-ac
  }
  else if(a==="route"){if(dlg.open)dlg.close();route(b.dataset.role)}
  else if(a==="unlock")go("unlock");else if(a==="check")check();else if(a==="next")next();else if(a==="hint"){hintOpen=!hintOpen;updateFeedback();if(hintOpen)document.getElementById("hint-box").scrollIntoView({block:"nearest"})}else if(a==="choice"){const k=b.dataset.k,i=Number(b.dataset.i),kind=b.dataset.kind;if(kind==="multi"){const selected=answers[k]||[];setAnswer(k,selected.includes(i)?selected.filter(x=>x!==i):[...selected,i])}else setAnswer(k,i); // Update only buttons in this group to preserve keyboard focus and earlier inputs.
- document.querySelectorAll(`[data-action="choice"][data-k="${k}"]`).forEach(btn=>{const on=kind==="multi"?(answers[k]||[]).includes(Number(btn.dataset.i)):answers[k]===Number(btn.dataset.i);btn.classList.toggle("selected",on);btn.setAttribute("aria-pressed",on);const m=btn.querySelector(".choice-marker");if(m)m.textContent=on?"✓":String.fromCharCode(65+Number(btn.dataset.i))});
+ app.querySelectorAll(`[data-action="choice"][data-k="${k}"]`).forEach(btn=>{
+   const on=selected(k,Number(btn.dataset.i),kind);
+   btn.classList.toggle("selected",on);
+   btn.setAttribute("aria-pressed",on);
+ });
  }else if(a==="resume"){state.paused[view.id]=true;store();go("task",{id:view.id,step:2})}else if(a==="copy-key"){const code=role(view.id).code;try{await navigator.clipboard.writeText(code);document.getElementById("copy-status").textContent="Код скопирован."}catch{document.getElementById("copy-status").textContent="Запишите код вручную: "+code}}else if(a==="protocol")go("protocol");else if(a==="save-protocol")saveProtocol();else if(a==="print")window.print();else if(a==="protocol-example")protocolExample();else if(a==="reset"){dialogBody.innerHTML=`<h2>Начать заново?</h2><p>Прогресс, ключи и протокол на этом устройстве будут удалены.</p>${primary("confirm-reset","Да, сбросить прохождение")}`;dlg.showModal()}else if(a==="confirm-reset"){state=initial();store();dlg.close();go("intro")}});
 document.addEventListener("input",e=>{const x=e.target;if(x.dataset.protocol){updateProtocol(x)}else if(x.dataset.input==="number"||x.dataset.input==="open"){setAnswer(x.dataset.k,x.value)}});
 document.addEventListener("change",e=>{const x=e.target;if(x.dataset.input==="match"){if(x.value===""){delete answers[x.dataset.k];feedback=null;result=false;updateFeedback()}else setAnswer(x.dataset.k,Number(x.value))}if(x.id==="confirm-open"){openConfirmed=x.checked;document.getElementById("check-btn").disabled=!openConfirmed}});

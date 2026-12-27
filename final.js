@@ -38,7 +38,7 @@ function briefing(){
         <ol aria-label="Эпизоды">${FINAL.map((t,i)=>`<li style="--accent:${role(t.role).color};--order:${i}">
           <span aria-hidden="true">0${i+1}</span>${icon(t.role)}<span>${esc(t.title)}</span>
         </li>`).join("")}</ol>
-        <button class="launch" data-action="start-day" ${motion?"inert":""}>
+        <button type="button" class="launch" data-action="start-day">
           <span>${resume?"Продолжить финал":"Запустить симуляцию"}</span>${icon("arrow")}
         </button>
       </div>
@@ -51,7 +51,6 @@ function briefing(){
     if(!skip.isConnected)return;
     const focused=document.activeElement===skip;
     scene.classList.remove("assembling");
-    launch.removeAttribute("inert");
     skip.remove();
     if(focused)launch.focus();
   }
@@ -166,7 +165,7 @@ function agreementControls(d,t){
     <div><strong>Линь · Китай</strong><span>Доступ к онлайн-играм</span></div>
   </div>
   <div class="compare-fields">
-    ${[["similar","Одно сходство","Общая цель…"],["difference","Одно различие","Сферы действия…"]].map(([key,label,placeholder])=>
+    ${[["similar","Одно сходство","Общая цель…"],["difference","Одно различие","Одно правило касается…, а другое…"]].map(([key,label,placeholder])=>
      `<label><span>${label}</span><textarea rows="2" data-draft="${key}" placeholder="${placeholder}">${esc(d[key])}</textarea></label>`).join("")}
   </div>
   <div class="agreement">
@@ -267,8 +266,9 @@ function finalTask() {
       <section class="day-scene">
         <header class="scene-heading">
           <div class="operator">${img(ART.roles[r.id],"")}</div>
-          <div><div class="eyebrow">${r.role}</div><h2>${esc(t.title)}</h2></div>
+          <div><div class="eyebrow">${d.solved?esc(r.role)+" · "+esc(r.alias):"Сначала слово эксперту"}</div><h2>${esc(t.title)}</h2></div>
         </header>
+        ${d.solved?"":`<p class="expert-turn">${icon("messages")}<span>${esc(t.expert)}</span></p>`}
         <p class="scene-intro">${t.intro}</p>
         <fieldset ${d.solved?"disabled":""} class="scene-controls">${SCENES[t.role](d,t)}</fieldset>
         <div id="day-response" tabindex="-1">${dayResponse(d,t)}</div>

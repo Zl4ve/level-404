@@ -83,16 +83,20 @@ function intro() {
   }
 }
 
+function roomDirection(r) {
+  return `<span class="room-direction">${icon("arrow")}<span>${esc(r.room)}</span></span>`;
+}
+
 function atlasNode(r,i) {
   const steps=progress(r.id);
-  return `<button type="button" class="portal portal-${r.id} ${steps===3?"is-complete":""}" ${accent(r)} data-action="preview" data-role="${r.id}" aria-haspopup="dialog">
+  return `<button type="button" class="portal portal-${r.id} ${steps===3?"is-complete":""}" ${accent(r)} data-action="preview" data-role="${r.id}" aria-haspopup="dialog"
+    aria-labelledby="route-${r.id} alias-${r.id} progress-${r.id}">
     ${img(ART.rooms[r.id],"portal-room")}
-    <span class="portal-index">${icon(r.id)}<span>0${i+1}</span> <b>${r.name}</b></span>
-    <span class="portal-progress">${steps===3?icon("key"):""}${steps}/3</span>
+    <span class="portal-index" id="alias-${r.id}">${icon(r.id)}<span>0${i+1}</span> <b>${esc(r.alias)}</b></span>
+    <span class="portal-progress" id="progress-${r.id}">${steps===3?icon("key"):""}${steps}/3</span>
     <span class="portal-bottom">
       <span class="operator">${img(ART.roles[r.id],"")}</span>
-      <span class="location"><strong>${r.room}</strong><span>${r.role}</span></span>
-      ${icon("arrow")}
+      <span class="location" id="route-${r.id}"><strong>${esc(r.role)}</strong>${roomDirection(r)}</span>
     </span>
     <span class="portal-track" aria-hidden="true">${r.tasks.map((_,j)=>`<i class="${j<steps?"lit":""}"></i>`).join("")}</span>
   </button>`;
@@ -114,17 +118,19 @@ function home() {
   const n=ROLES.filter(r=>progress(r.id)===3).length;
   const message=state.done ? "Вы вернули Саше и Линь управление временем." :
     state.unlocked ? "Все ключи приняты. Вернитесь в симулятор и восстановите следующий день." :
-    n ? "Соберите четыре кода у участников и запустите финальную миссию на одном устройстве." :
-    "Выберите комнату и изучите свою роль. Пройдите три станции и передайте код команде.";
+    "Выберите по одной роли и нажмите на свою карточку. Пройдите три станции самостоятельно. Затем вместе введите четыре ключа на одном устройстве.";
   const action=state.done?"Посмотреть протокол":state.unlocked?"Продолжить финал":"Ввести ключи";
   app.innerHTML=`<section class="atlas">
     <header class="atlas-title">
-      <div><div class="quest-kicker">4 игрока · 45 минут · одна общая миссия</div><h1>Карта уровней</h1></div>
+      <div><div class="quest-kicker">4 игрока · 45 минут · одна общая миссия</div><h1>${state.unlocked||n?"Карта уровней":"Выбери свою роль"}</h1></div>
       <div class="replay-tools">
         ${state.done?ghost("replay-final","Повторить финал"):state.unlocked?ghost("show-briefing","Заставка финала"):""}
         <button class="atlas-replay ghost" data-action="intro">${icon("replay")}<span>Вступление</span></button>
       </div>
     </header>
+    <div class="atlas-note">${zero(message,state.done?"ending":n||state.unlocked?"success":"notice")}
+      <span class="key-count">${state.done?"День перезапущен":state.unlocked?"Все ключи приняты":n+"/4 ключа на этом устройстве"}</span>
+    </div>
     <div class="atlas-body">
       ${mapPaths()}
       ${ROLES.map(atlasNode).join("")}
@@ -138,20 +144,17 @@ function home() {
         <span class="terminal-action">${action}</span>
       </button>
     </div>
-    <div class="atlas-note">${zero(message,state.done?"ending":n||state.unlocked?"success":"notice")}
-      <span class="key-count">${state.done?"День перезапущен":state.unlocked?"Все ключи приняты":n+"/4 ключа на этом устройстве"}</span>
-    </div>
     <div class="atlas-tools"><span>Данные прохождения сохраняются на этом устройстве</span>${ghost("reset","Начать заново")}</div>
   </section>`;
 }
 
 function previewRoute(id) {
   const r=role(id),step=progress(id);
-  const cta=step===3?"Посмотреть ключ":step?"Продолжить":"Войти в модуль";
+  const cta=step===3?"Посмотреть ключ":step?"Продолжить":"Войти в комнату";
   dialogBody.innerHTML=`<section class="route-preview" ${accent(r)}>
     <div class="preview-info">
       <div class="operator">${img(ART.roles[r.id],"")}</div>
-      <div><div class="eyebrow">${r.role}</div><h2 id="preview-title">${r.room}</h2></div>
+      <div><div class="eyebrow">${esc(r.alias)}</div><h2 id="preview-title">${esc(r.role)}</h2>${roomDirection(r)}</div>
     </div>
     <p>${r.environment}</p><p>${r.description}</p>
     <ol>${r.tasks.map((t,i)=>`<li class="${i<step?"finished":i===step?"current":""}"><span>${i<step?"✓":"0"+(i+1)}</span>${esc(t.title)}</li>`).join("")}</ol>
